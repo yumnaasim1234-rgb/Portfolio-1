@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yumna Asim — Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --surface: #13151c;
+    --border: #1e2130;
+    --accent: #7c6af7;
+    --accent2: #a78bfa;
+    --text: #e8e6f0;
+    --muted: #7b7a8e;
+    --tag-bg: rgba(124,106,247,.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5rem;
+    background: rgba(11,12,16,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(124,106,247,.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(167,139,250,.07) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 750px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px;
+    background: var(--accent2);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700; line-height: .95;
+    margin-bottom: 1.8rem;
+  }
+  .hero-name span {
+    background: linear-gradient(135deg, #fff 40%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    font-size: 1.1rem; color: var(--muted); max-width: 520px;
+    line-height: 1.75; margin-bottom: 2.8rem;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 3rem; }
+  .pill {
+    background: var(--tag-bg); border: 1px solid rgba(124,106,247,.25);
+    color: var(--accent2); font-size: .78rem; letter-spacing: .06em;
+    padding: .35rem .9rem; border-radius: 100px;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    padding: .85rem 2rem; text-decoration: none;
+    font-size: .88rem; font-weight: 500; letter-spacing: .05em;
+    border-radius: 4px;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #6a58e0; transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid var(--border); color: var(--muted);
+    padding: .85rem 2rem; text-decoration: none;
+    font-size: .88rem; font-weight: 500;
+    border-radius: 4px;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-cell {
+    padding: 2.2rem 3rem;
+    border-right: 1px solid var(--border);
+    transition: background .2s;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-cell:hover { background: var(--surface); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .stat-label { color: var(--muted); font-size: .82rem; margin-top: .4rem; }
+
+  /* SECTION SHELL */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow {
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-eyebrow::after {
+    content: ''; flex: 0 0 40px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+    margin-bottom: 3.5rem; line-height: 1.1;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 1.8rem;
+    transition: border-color .2s, transform .2s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { border-color: rgba(124,106,247,.4); transform: translateY(-4px); }
+  .skill-icon { font-size: 1.6rem; margin-bottom: .9rem; }
+  .skill-name { font-weight: 600; margin-bottom: .4rem; }
+  .skill-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+  /* TOOLS */
+  .tools-section { }
+  .tools-cloud { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .tool-badge {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-size: .85rem;
+    padding: .5rem 1.1rem; border-radius: 4px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .tool-badge:hover {
+    border-color: var(--accent); color: var(--accent2);
+    background: var(--tag-bg);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+  .projects-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 3rem; align-items: start;
+    transition: border-color .25s;
+    position: relative;
+  }
+  .project-card:hover { border-color: rgba(124,106,247,.4); }
+  .project-card::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .3s;
+  }
+  .project-card:hover::after { transform: scaleY(1); }
+  .project-left { }
+  .project-tag {
+    display: inline-block;
+    background: var(--tag-bg); border: 1px solid rgba(124,106,247,.25);
+    color: var(--accent2); font-size: .72rem; letter-spacing: .1em;
+    text-transform: uppercase; padding: .3rem .8rem;
+    margin-bottom: 1rem;
+  }
+  .project-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: .3rem;
+  }
+  .project-period { color: var(--muted); font-size: .82rem; }
+  .project-right { }
+  .project-role {
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: .8rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .project-desc { color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .outcomes { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .outcome-tag {
+    background: rgba(124,106,247,.08); border: 1px solid rgba(124,106,247,.2);
+    color: var(--text); font-size: .78rem;
+    padding: .3rem .85rem; border-radius: 3px;
+  }
+
+  /* CERTS */
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 1.6rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .cert-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+  .cert-icon { font-size: 1.5rem; margin-bottom: .8rem; }
+  .cert-name { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+  .cert-issuer { color: var(--muted); font-size: .82rem; }
+  .cert-date {
+    margin-top: .8rem; font-size: .75rem;
+    color: var(--accent2); font-weight: 500;
+  }
+  .cert-inprogress {
+    display: inline-block; margin-top: .6rem;
+    background: rgba(124,106,247,.12); color: var(--accent2);
+    font-size: .7rem; padding: .2rem .6rem; border-radius: 100px;
+  }
+
+  /* CONTACT */
+  #contact { }
+  .contact-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start;
+  }
+  .contact-left { }
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .contact-sub { color: var(--muted); line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: .8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--text);
+    padding: 1.1rem 1.4rem;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color .2s, background .2s;
+    font-size: .9rem;
+  }
+  .contact-link:hover { border-color: var(--accent); background: var(--tag-bg); }
+  .cl-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    background: var(--tag-bg); border-radius: 4px; font-size: 1rem; flex-shrink: 0; }
+
+  footer {
+    text-align: center; padding: 1.8rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: .8rem;
+  }
+
+  /* REVEAL */
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  [data-reveal].visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px){
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-right: 1px solid var(--border); padding: 1.5rem; }
+    .stat-cell:nth-child(2), .stat-cell:nth-child(4) { border-right: none; }
+    section { padding: 4rem 1.5rem; }
+    .project-card { grid-template-columns: 1fr; gap: 1.2rem; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Yumna Asim</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:7rem; border:none;">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for new opportunities</div>
+    <h1 class="hero-name">
+      <span>Yumna</span><br>Asim
+    </h1>
+    <p class="hero-desc">
+      Project Manager · Scrum Master · Business Analyst with 3+ years delivering cross-functional software projects — from requirements to release.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">Agile · Scrum</span>
+      <span class="pill">PSM I Certified</span>
+      <span class="pill">15+ Clients Managed</span>
+      <span class="pill">SRS · FRS · RTM</span>
+      <span class="pill">NED University CS</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Experience</a>
+      <a href="mailto:yumnaasim61@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-cell" data-reveal>
+    <div class="stat-number">3+</div>
+    <div class="stat-label">Years of Experience</div>
+  </div>
+  <div class="stat-cell" data-reveal>
+    <div class="stat-number">15+</div>
+    <div class="stat-label">Active Clients Managed</div>
+  </div>
+  <div class="stat-cell" data-reveal>
+    <div class="stat-number">4</div>
+    <div class="stat-label">Companies & Roles</div>
+  </div>
+  <div class="stat-cell" data-reveal>
+    <div class="stat-number">18+</div>
+    <div class="stat-label">Tools & Platforms</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow" data-reveal>What I bring</div>
+  <h2 class="section-title" data-reveal>Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">🗂</div>
+      <div class="skill-name">Project & Product Management</div>
+      <div class="skill-desc">End-to-end lifecycle management — from initiation and planning to delivery and closure. Scope control, milestone tracking, and stakeholder alignment.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">🔄</div>
+      <div class="skill-name">Agile & Scrum Leadership</div>
+      <div class="skill-desc">Facilitated sprints, standups, retrospectives, and reviews. Promoted Agile best practices and removed blockers across dev, design, and QA teams.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Business Analysis</div>
+      <div class="skill-desc">Requirement gathering, product analysis, user story creation, functional specs (SRS, FRS, RTM), and mockup development with Balsamiq.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Client Management</div>
+      <div class="skill-desc">Managed 15+ active clients simultaneously — from onboarding and product analysis to regular status updates and expectation management.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">⚠️</div>
+      <div class="skill-name">Risk Management & Mitigation</div>
+      <div class="skill-desc">RAID logs, proactive issue identification, contingency planning, and escalation strategies to protect project timelines and quality.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">KPIs Tracking & Reporting</div>
+      <div class="skill-desc">Defined and monitored project KPIs, delivered executive-level reports, and created dashboards using Tableau and MS Office for data-driven decisions.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">🧪</div>
+      <div class="skill-name">QA & Testing</div>
+      <div class="skill-desc">Smoke testing, UAT coordination, wireframe reviews, and demo validation to ensure deliverables meet functional and business requirements.</div>
+    </div>
+    <div class="skill-card" data-reveal>
+      <div class="skill-icon">👥</div>
+      <div class="skill-name">Resource & Team Planning</div>
+      <div class="skill-desc">Allocated tasks across cross-functional teams, balanced workloads, and coordinated between development, design, QA, and business stakeholders.</div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div style="margin-top:4rem;" data-reveal>
+    <div class="section-eyebrow">My tech stack</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;margin-bottom:1.8rem;">Tools & Platforms</h3>
+    <div class="tools-cloud">
+      <span class="tool-badge">Jira</span><span class="tool-badge">Trello</span>
+      <span class="tool-badge">Asana</span><span class="tool-badge">ClickUp</span>
+      <span class="tool-badge">Notion</span><span class="tool-badge">Confluence</span>
+      <span class="tool-badge">Smartsheet</span><span class="tool-badge">MS Project</span>
+      <span class="tool-badge">Slack</span><span class="tool-badge">Teams</span>
+      <span class="tool-badge">Balsamiq</span><span class="tool-badge">Figma / Canva</span>
+      <span class="tool-badge">Draw.IO</span><span class="tool-badge">Lucidchart</span>
+      <span class="tool-badge">Tableau</span><span class="tool-badge">Google Workspace</span>
+      <span class="tool-badge">Microsoft 365</span><span class="tool-badge">SWOT Analysis</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow" data-reveal>Work history</div>
+  <h2 class="section-title" data-reveal>Experience & Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card" data-reveal>
+      <div class="project-left">
+        <div class="project-tag">Current Role</div>
+        <div class="project-company">FoxIT Private Limited</div>
+        <div class="project-period">July 2025 – Present</div>
+      </div>
+      <div class="project-right">
+        <div class="project-role">Project Manager</div>
+        <div class="project-title">Multi-Client Software Delivery</div>
+        <p class="project-desc">Managing end-to-end software delivery for multiple clients simultaneously. Gathering and validating requirements, overseeing cross-functional teams across development, design, and QA, and maintaining complete project documentation (SRS, FRS, RTM). Responsible for ensuring on-time delivery aligned with project scope and quality standards.</p>
+        <div class="outcomes">
+          <span class="outcome-tag">SRS · FRS · RTM</span>
+          <span class="outcome-tag">Cross-functional teams</span>
+          <span class="outcome-tag">Client communications</span>
+          <span class="outcome-tag">Scope management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-reveal>
+      <div class="project-left">
+        <div class="project-tag">Scrum</div>
+        <div class="project-company">FoxIT Private Limited</div>
+        <div class="project-period">Feb 2024 – June 2025</div>
+      </div>
+      <div class="project-right">
+        <div class="project-role">Scrum Master</div>
+        <div class="project-title">Agile Transformation & Team Delivery</div>
+        <p class="project-desc">Facilitated all Scrum ceremonies — sprint planning, daily standups, reviews, and retrospectives — and embedded Agile best practices across teams. Served as the bridge between development, design, and QA to resolve blockers and maintain delivery momentum. Validated deliverables through demos, wireframe reviews, and smoke testing.</p>
+        <div class="outcomes">
+          <span class="outcome-tag">Agile ceremonies</span>
+          <span class="outcome-tag">Blocker removal</span>
+          <span class="outcome-tag">RTM maintenance</span>
+          <span class="outcome-tag">Smoke testing</span>
+          <span class="outcome-tag">Wireframe reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-reveal>
+      <div class="project-left">
+        <div class="project-tag">Featured Project</div>
+        <div class="project-company">Pumpjack Dataworks</div>
+        <div class="project-period">May 2023 – Feb 2024</div>
+      </div>
+      <div class="project-right">
+        <div class="project-role">Project Manager</div>
+        <div class="project-title">Attendance Management System</div>
+        <p class="project-desc">Led full lifecycle delivery of an Attendance Management System — from initial scoping and task breakdown through UAT and go-live. Created detailed project plans with milestones and timelines, managed resource allocation, oversaw development workflows, and conducted smoke testing and UAT to ensure quality delivery. Also managed documentation and multi-team coordination throughout.</p>
+        <div class="outcomes">
+          <span class="outcome-tag">Full lifecycle ownership</span>
+          <span class="outcome-tag">Attendance Mgmt System</span>
+          <span class="outcome-tag">Smoke testing & UAT</span>
+          <span class="outcome-tag">Resource allocation</span>
+          <span class="outcome-tag">Milestone planning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-reveal>
+      <div class="project-left">
+        <div class="project-tag">Business Analysis</div>
+        <div class="project-company">HulHub</div>
+        <div class="project-period">July 2022 – April 2023</div>
+      </div>
+      <div class="project-right">
+        <div class="project-role">Business Analyst</div>
+        <div class="project-title">Product Requirements & Client Management — 15+ Clients</div>
+        <p class="project-desc">Managed a portfolio of 15+ active clients from product analysis through delivery. Handled client communications, status updates, and expectation management. Prioritized and analyzed product requirements, documented business needs and functional specifications, developed user stories and mockups, and coordinated smoke testing and UAT.</p>
+        <div class="outcomes">
+          <span class="outcome-tag">15+ active clients</span>
+          <span class="outcome-tag">User stories & mockups</span>
+          <span class="outcome-tag">Requirements documentation</span>
+          <span class="outcome-tag">UAT coordination</span>
+          <span class="outcome-tag">Product analysis</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-eyebrow" data-reveal>Credentials</div>
+  <h2 class="section-title" data-reveal>Certifications</h2>
+  <div class="cert-grid">
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">Google Project Management</div>
+      <div class="cert-issuer">Coursera / Google</div>
+      <div class="cert-date">September 2022</div>
+    </div>
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">🏅</div>
+      <div class="cert-name">PSM I — Professional Scrum Master</div>
+      <div class="cert-issuer">Scrum.org</div>
+      <div class="cert-date">November 2023</div>
+    </div>
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">📘</div>
+      <div class="cert-name">Project Management Fundamentals</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-date">August 2025</div>
+    </div>
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">⏳</div>
+      <div class="cert-name">CAPM — Certified Associate in PM</div>
+      <div class="cert-issuer">Project Management Institute (PMI)</div>
+      <div class="cert-date">In Progress<span class="cert-inprogress">● In Progress</span></div>
+    </div>
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">Bachelor of Computer Science</div>
+      <div class="cert-issuer">NED University</div>
+      <div class="cert-date">2018 – 2022</div>
+    </div>
+    <div class="cert-card" data-reveal>
+      <div class="cert-icon">📜</div>
+      <div class="cert-name">Diploma in Project Management</div>
+      <div class="cert-issuer">NED University</div>
+      <div class="cert-date">2024 – 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow" data-reveal>Reach out</div>
+  <h2 class="section-title" data-reveal>Let's Work Together</h2>
+  <div class="contact-wrapper">
+    <div class="contact-left" data-reveal>
+      <p class="contact-headline">Open to exciting PM roles & collaborations.</p>
+      <p class="contact-sub" style="margin-top:1rem;">Whether you're looking for a Project Manager, Scrum Master, or Business Analyst — I'd love to connect and explore how I can add value to your team.</p>
+    </div>
+    <div class="contact-links" data-reveal>
+      <a href="mailto:yumnaasim61@gmail.com" class="contact-link">
+        <div class="cl-icon">✉</div>
+        yumnaasim61@gmail.com
+      </a>
+      <a href="tel:+923212897252" class="contact-link">
+        <div class="cl-icon">📞</div>
+        +92-321-2897252
+      </a>
+      <a href="https://linkedin.com/in/yumnaasim123" target="_blank" class="contact-link">
+        <div class="cl-icon">in</div>
+        linkedin.com/in/yumnaasim123
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Yumna Asim · Project Manager · Built with HTML — Host free on GitHub Pages</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
